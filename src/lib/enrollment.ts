@@ -21,7 +21,7 @@ export interface EnrollmentView {
   showJoinPrompt: boolean;
   /** 名额已满提示（不提供报名入口）。 */
   showFullNotice: boolean;
-  /** 机器可读原因，写进 data-enrollment-mode 便于测试与埋点。 */
+  /** 机器可读原因：页面据此选分支（移动端还会据此决定容器内放按钮还是二维码）。 */
   mode: 'ended' | 'full' | 'app-link' | 'qr-fallback';
 }
 

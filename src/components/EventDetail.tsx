@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { JOIN_URL, resolveEnrollment } from '@/lib/enrollment';
 import { createCalendarFile, toCalendarInput, type CalendarInput } from '@/lib/ics';
 import { EVENT_TYPE_LABEL, type SiteEvent } from '@/lib/types';
@@ -14,33 +14,20 @@ export interface EventDetailProps {
   phase: Phase;
 }
 
-const MOBILE_QUERY = '(max-width: 899px)';
+// 视口切换完全交给 CSS：两套分支都在服务端渲染进静态 HTML，媒体查询决定显示哪一套，
+// 首帧（JS 执行前）就已是正确分支，不存在「先渲染桌面二维码再跳成按钮」的闪烁。
+export const ENROLL_STYLE = [
+  '.enroll-mobile{display:none}',
+  '@media (max-width:899px){.enroll-desktop{display:none}.enroll-mobile{display:block}}',
+].join('');
 
 export function EventDetail({ event, calendar, phase }: EventDetailProps) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  // 视口判定放在 effect 里：服务端输出与首帧客户端输出一致（桌面分支），避免水合不一致；
-  // 判定完成后立刻切换移动分支，首屏之后即按真实设备展示。
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mql = window.matchMedia(MOBILE_QUERY);
-    const sync = () => setIsMobile(mql.matches);
-    sync();
-    mql.addEventListener('change', sync);
-    return () => mql.removeEventListener('change', sync);
-  }, []);
-
-  const enrollment = useMemo(
-    () =>
-      resolveEnrollment({
-        phase,
-        visibility: event.visibility,
-        remaining: event.capacity.remaining,
-        hasLink: Boolean(event.miniProgramLink && event.miniProgramLink.trim()),
-        viewport: isMobile ? 'mobile' : 'desktop',
-      }),
-    [phase, event.visibility, event.capacity.remaining, event.miniProgramLink, isMobile],
-  );
+  const hasLink = Boolean(event.miniProgramLink && event.miniProgramLink.trim());
+  const base = { phase, visibility: event.visibility, remaining: event.capacity.remaining, hasLink };
+  const desktop = resolveEnrollment({ ...base, viewport: 'desktop' });
+  const mobile = resolveEnrollment({ ...base, viewport: 'mobile' });
+  // 与视口无关的展示条件（已结束、满额、会员引导）取自桌面分支：二者在这些字段上相等。
+  const enrollment = desktop;
 
   const capacity = formatCapacity(event.capacity.seats, event.capacity.remaining, phase);
   const date = formatEventDate(event.startAt, event.timezone);
@@ -51,7 +38,7 @@ export function EventDetail({ event, calendar, phase }: EventDetailProps) {
       <div>
         <img className="cover" src={event.cover.src} alt={event.cover.alt} width={1200} height={675} />
         <div className="badge-row">
-          <span className="badge type">{EVENT_TYPE_LABEL[event.type]}</span>
+          <span className="badge type" data-testid="event-type">{EVENT_TYPE_LABEL[event.type]}</span>
           {event.visibility === 'member_only' ? <span className="badge member">会员专享</span> : null}
           {phase === 'ended' ? <span className="badge ended">已结束</span> : null}
           {event.industries.map((tag) => (
@@ -84,25 +71,25 @@ export function EventDetail({ event, calendar, phase }: EventDetailProps) {
         </p>
       </div>
 
-      <aside className="panel" data-testid="enrollment-panel" data-enrollment-mode={enrollment.mode} data-visible={String(enrollment.visible)}>
+      <aside className="panel" data-testid="enrollment-panel" data-visible={String(enrollment.visible)}>
+        <style>{ENROLL_STYLE}</style>
         <h2>报名方式</h2>
         {enrollment.visible ? (
           <>
-            {enrollment.showQr ? (
-              <div data-testid="qr-block">
-                <img className="qr" data-testid="mini-program-qr" src={event.miniProgramCode.src} alt={event.miniProgramCode.alt} width={168} height={168} />
-                {enrollment.showScanHint ? (
-                  <p className="scan-hint" data-testid="scan-hint">
-                    微信扫码报名
-                    <small>使用微信「扫一扫」打开会员小程序，进入活动页完成报名。</small>
-                  </p>
-                ) : null}
-              </div>
-            ) : null}
-            {enrollment.showAppButton ? (
-              <a className="btn primary" data-testid="open-in-wechat" href={event.miniProgramLink ?? '#'}>
-                在微信中打开报名
-              </a>
+            {desktop.showQr || mobile.showQr || mobile.showAppButton ? (
+              <>
+                <div className="enroll-desktop" data-testid="enroll-desktop">
+                  {desktop.showQr ? <QrBlock event={event} showScanHint={desktop.showScanHint} /> : null}
+                </div>
+                <div className="enroll-mobile" data-testid="enroll-mobile">
+                  {mobile.showAppButton ? (
+                    <a className="btn primary" data-testid="open-in-wechat" href={event.miniProgramLink ?? '#'}>
+                      在微信中打开报名
+                    </a>
+                  ) : null}
+                  {mobile.showQr ? <QrBlock event={event} showScanHint={mobile.showScanHint} /> : null}
+                </div>
+              </>
             ) : null}
             {enrollment.showFullNotice ? (
               <p className="full-notice" data-testid="full-notice">
@@ -128,6 +115,22 @@ export function EventDetail({ event, calendar, phase }: EventDetailProps) {
   );
 }
 
+/** 小程序码 + 扫码说明。桌面、移动（链接为空时）两套分支复用同一段标记。 */
+function QrBlock({ event, showScanHint }: { event: SiteEvent; showScanHint: boolean }) {
+  return (
+    <div data-testid="qr-block">
+      <img className="qr" data-testid="mini-program-qr" src={event.miniProgramCode.src} alt={event.miniProgramCode.alt} width={168} height={168} />
+      {showScanHint ? (
+        <p className="scan-hint" data-testid="scan-hint">
+          微信扫码报名
+          <small>使用微信「扫一扫」打开会员小程序，进入活动页完成报名。</small>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** 纯前端本地生成 .ics 并触发下载，不发任何网络请求。 */
 export function CalendarButton({ calendar }: { calendar: CalendarInput }) {
   const [status, setStatus] = useState<'idle' | 'done' | 'error'>('idle');
 

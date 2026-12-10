@@ -5,7 +5,7 @@
    ▲ Next.js 15.5.9
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 2.1s
+ ✓ Compiled successfully in 1558ms
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/11) ...
@@ -20,7 +20,7 @@ Route (app)                                 Size  First Load JS
 ┌ ○ /                                      131 B         102 kB
 ├ ○ /_not-found                            131 B         102 kB
 ├ ○ /events                                165 B         105 kB
-├ ● /events/[id]                         3.81 kB         106 kB
+├ ● /events/[id]                         3.82 kB         106 kB
 ├   ├ /events/evt-101
 ├   ├ /events/evt-102
 ├   ├ /events/evt-103

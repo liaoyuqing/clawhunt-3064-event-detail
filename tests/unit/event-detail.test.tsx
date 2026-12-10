@@ -12,9 +12,9 @@ let container: HTMLDivElement;
 let root: Root;
 let mobile = false;
 
+// 组件不再读 matchMedia，这里仍提供一个桩，用来证明「渲染结果与视口无关」。
 function setViewport(isMobile: boolean) {
   mobile = isMobile;
-  // 只模拟站点自己定义的断点，其它查询一律不匹配。
   window.matchMedia = ((query: string) => ({
     matches: isMobile && query.includes('899px'),
     media: query,
@@ -60,6 +60,11 @@ function q(testid: string): HTMLElement | null {
   return container.querySelector(`[data-testid="${testid}"]`);
 }
 
+/** 取某个分支容器内的元素（两套分支同时在 DOM 里，必须限定范围再断言）。 */
+function qIn(branch: 'enroll-desktop' | 'enroll-mobile', testid: string): HTMLElement | null {
+  return q(branch)?.querySelector(`[data-testid="${testid}"]`) ?? null;
+}
+
 const BANNED_ENTRY = ['mini-program-qr', 'open-in-wechat', 'scan-hint', 'full-notice'];
 
 describe('公开活动 · 桌面端', () => {
@@ -79,11 +84,14 @@ describe('公开活动 · 桌面端', () => {
 
   it('桌面端显示小程序码与「微信扫码报名」', () => {
     render('evt-101', 'upcoming');
-    expect(q('mini-program-qr')?.tagName).toBe('IMG');
-    expect(q('mini-program-qr')?.getAttribute('src')?.startsWith('data:image/svg+xml;base64,')).toBe(true);
-    expect(q('scan-hint')?.textContent).toContain('微信扫码报名');
-    expect(q('open-in-wechat')).toBeNull();
-    expect(q('enrollment-panel')?.dataset.enrollmentMode).toBe('qr-fallback');
+    expect(qIn('enroll-desktop', 'mini-program-qr')?.tagName).toBe('IMG');
+    expect(qIn('enroll-desktop', 'mini-program-qr')?.getAttribute('src')?.startsWith('data:image/svg+xml;base64,')).toBe(true);
+    expect(qIn('enroll-desktop', 'scan-hint')?.textContent).toContain('微信扫码报名');
+    // 桌面分支里没有按钮（按钮只出现在移动分支，由 CSS 只在 <=899px 时显示）。
+    expect(qIn('enroll-desktop', 'open-in-wechat')).toBeNull();
+    // 移动分支：有链接时给按钮，不再给二维码（链接为空的退化分支见 AC4 用例）。
+    expect(qIn('enroll-mobile', 'open-in-wechat')).not.toBeNull();
+    expect(qIn('enroll-mobile', 'mini-program-qr')).toBeNull();
   });
 
   it('公开活动不出现入会引导', () => {
@@ -107,7 +115,7 @@ describe('AC2 · 会员专享活动含 /join 链接', () => {
   it('会员专享在移动端同样保留 /join 链接', () => {
     setViewport(true);
     render('evt-102', 'upcoming');
-    expect(q('open-in-wechat')).not.toBeNull();
+    expect(qIn('enroll-mobile', 'open-in-wechat')).not.toBeNull();
     expect(q('join-link')?.getAttribute('href')).toBe('/join');
   });
 });
@@ -120,6 +128,8 @@ describe('AC3 · 已结束活动隐藏全部报名入口', () => {
     expect(container.querySelector('a[href="/join"]')).toBeNull();
     expect(q('enrollment-closed')?.textContent).toContain('报名入口已关闭');
     expect(q('enrollment-panel')?.dataset.visible).toBe('false');
+    expect(q('enroll-desktop')).toBeNull();
+    expect(q('enroll-mobile')).toBeNull();
     expect(q('event-capacity')?.textContent).toBe('活动已结束');
     expect(container.querySelector('.badge.ended')?.textContent).toBe('已结束');
   });
@@ -142,12 +152,13 @@ describe('AC4 · mini_program_link 为空时移动端退化为小程序码', () 
   it('链接非空：移动端显示跳转按钮，按钮 href 即链接，不显示二维码', () => {
     setViewport(true);
     const e = render('evt-101', 'upcoming');
-    const btn = q('open-in-wechat');
+    const btn = qIn('enroll-mobile', 'open-in-wechat');
     expect(btn?.textContent).toBe('在微信中打开报名');
     expect(btn?.getAttribute('href')).toBe(e.miniProgramLink);
     expect(btn?.getAttribute('href')).toBe('weixin://dl/business/?t=mock_evt-101_site');
-    expect(q('mini-program-qr')).toBeNull();
-    expect(q('enrollment-panel')?.dataset.enrollmentMode).toBe('app-link');
+    // 移动分支里没有二维码；桌面分支照旧是二维码（由 CSS 隐藏）。
+    expect(qIn('enroll-mobile', 'mini-program-qr')).toBeNull();
+    expect(qIn('enroll-desktop', 'mini-program-qr')).not.toBeNull();
   });
 
   it('链接为空：移动端不显示按钮，退化为小程序码', () => {
@@ -158,10 +169,10 @@ describe('AC4 · mini_program_link 为空时移动端退化为小程序码', () 
     const calendar = toCalendarInput({ id: noLink.id, title: noLink.title, startAt: noLink.startAt, endAt: noLink.endAt, timezone: noLink.timezone, spaceName: noLink.space.name });
     act(() => root.render(<EventDetail event={noLink} calendar={calendar} phase="upcoming" />));
     expect(q('open-in-wechat')).toBeNull();
-    expect(q('mini-program-qr')).not.toBeNull();
-    expect(q('enrollment-panel')?.dataset.enrollmentMode).toBe('qr-fallback');
-    // 移动端退化时不显示桌面专属的扫码说明文案，但小程序码可见。
-    expect(q('scan-hint')).toBeNull();
+    expect(qIn('enroll-mobile', 'mini-program-qr')).not.toBeNull();
+    // 移动端退化时只给小程序码，不给桌面专属的「扫一扫」文案。
+    expect(qIn('enroll-mobile', 'scan-hint')).toBeNull();
+    expect(qIn('enroll-desktop', 'scan-hint')).not.toBeNull();
     expect(q('event-capacity')?.textContent).toBe('剩余 18 / 50 席');
   });
 
@@ -173,7 +184,19 @@ describe('AC4 · mini_program_link 为空时移动端退化为小程序码', () 
     const calendar = toCalendarInput({ id: blank.id, title: blank.title, startAt: blank.startAt, endAt: blank.endAt, timezone: blank.timezone, spaceName: blank.space.name });
     act(() => root.render(<EventDetail event={blank} calendar={calendar} phase="upcoming" />));
     expect(q('open-in-wechat')).toBeNull();
-    expect(q('mini-program-qr')).not.toBeNull();
+    expect(qIn('enroll-mobile', 'mini-program-qr')).not.toBeNull();
+  });
+
+  it('两套分支在首帧同时存在于 DOM，视口只由 CSS 决定', () => {
+    render('evt-101', 'upcoming');
+    // 不触发任何 effect / 事件，渲染完成即可同时拿到两个容器。
+    expect(q('enroll-desktop')).not.toBeNull();
+    expect(q('enroll-mobile')).not.toBeNull();
+    const style = container.querySelector('style')?.textContent ?? '';
+    expect(style).toContain('.enroll-mobile{display:none}');
+    expect(style).toContain('@media (max-width:899px)');
+    // 服务端输出里不再带客户端状态标志。
+    expect(container.querySelector('[data-enrollment-mode]')).toBeNull();
   });
 
   it('resolveEnrollment 的四种分支矩阵', () => {

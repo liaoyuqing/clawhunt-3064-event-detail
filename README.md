@@ -10,7 +10,7 @@
 src/app/events/[id]/page.tsx   详情页与 generateStaticParams / dynamicParams=false
 src/app/not-found.tsx          活动不存在时的 404 页
 src/app/join/page.tsx          入会申请落地页（跳转目标）
-src/components/EventDetail.tsx 页面主体（视口判定、报名面板、添加到日历）
+src/components/EventDetail.tsx 页面主体（双分支报名面板 + CSS 媒体查询、添加到日历）
 src/lib/enrollment.ts          报名入口展示规则（纯函数，四种分支）
 src/lib/ics.ts                 .ics 生成（纯函数、白名单字段、CRLF、时区、折行）
 src/lib/time.ts                按活动时区格式化时间与名额状态
@@ -31,6 +31,8 @@ npm install          # Node 20+，本项目在 Node 26.13.1 / Windows 上实测
 npm run build
 npm start            # 访问 /events/evt-101（端口默认 3000，可用 E2E_PORT 覆盖）
 ```
+
+视口切换不做任何 JS 判定：`/events/[id]` 的静态 HTML 里同时渲染桌面分支（`data-testid=enroll-desktop`：小程序码 + 扫码说明）与移动分支（`data-testid=enroll-mobile`：跳转按钮或退化二维码），组件内内联一小段样式 `.enroll-mobile{display:none}` 与 `@media (max-width:899px){.enroll-desktop{display:none}.enroll-mobile{display:block}}`；脚本执行前首帧就已是正确分支。
 
 「当前时间」由 `SITE_DEMO_NOW` 决定（默认 `2026-12-10T10:00:00+08:00`），用于稳定判定活动是否已结束，截图与测试因此可复现。
 

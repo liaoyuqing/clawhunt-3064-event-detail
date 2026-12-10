@@ -3,7 +3,10 @@ PASS	dynamicParams-false	evt-999 未生成任何路由
 PASS	no-fallback	{"/events/[id]":{"experimentalBypassFor":[{"type":"header","key":"next-action"},{"type":"header","key":"content-type","value":"multipart/form-data;.*"}],"routeRegex":"^/events/([^/]+?)(?:/)?$","dataRoute":"/events/[id].rsc","fallback":false,"dataRouteRegex":"^/events/([^/]+?)\\.rsc$","allowHeader":["host","x-matched-path","x-prerender-revalidate","x-prerender-revalidate-if-generated","x-next-revalidated-tags","x-next-revalidate-tag-token"]}}
 PASS	ended-html-no-entry	evt-103.html 渲染节点无二维码/按钮/小程序链接(已剔除 script 载荷)
 PASS	ended-html-closed	含结束文案
+PASS	first-paint-both-branches	evt-101.html 自带 enroll-desktop / enroll-mobile 与 @media (max-width:899px)
+PASS	no-client-mode-flag	HTML 不含 data-enrollment-mode
+PASS	first-paint-qr-fallback	evt-104.html 的 enroll-mobile 内含小程序码（link 为空退化）
 PASS	open-html-fields	evt-101.html 封面/类型/产业/名额/扫码说明齐全
-INFO	screenshots	5 张 ended-desktop.png:162199 member-only-desktop.png:160012 mobile-app-link.png:258882 mobile-qr-fallback.png:243069 public-desktop.png:167588
-INFO	ac-states	7 行
+INFO	screenshots	5 张 ended-desktop.png:162008 member-only-desktop.png:160028 mobile-app-link.png:258882 mobile-qr-fallback.png:242009 public-desktop.png:167591
+INFO	ac-states	6 行
 

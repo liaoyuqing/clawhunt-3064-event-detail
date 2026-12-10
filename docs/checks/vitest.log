@@ -50,12 +50,13 @@ At line:1 char:1
  ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > 链接非空：移动端显示跳转按钮，按钮 href 即链接，不显示二维码
  ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > 链接为空：移动端不显示按钮，退化为小程序码
  ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > 链接为纯空白也按空处理
+ ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > 两套分支在首帧同时存在于 DOM，视口只由 CSS 决定
  ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > resolveEnrollment 的四种分支矩阵
  ✓ tests/unit/event-detail.test.tsx > 添加到日历 > 点击后生成 .ics 下载，内容不含报名信息
 
  Test Files  3 passed (3)
-      Tests  39 passed (39)
-   Start at  14:43:48
-   Duration  12.91s (transform 530ms, setup 0ms, collect 921ms, tests 582ms, environment 9.79s, prepare 1.00s)
+      Tests  40 passed (40)
+   Start at  15:20:59
+   Duration  8.22s (transform 350ms, setup 0ms, collect 649ms, tests 539ms, environment 3.90s, prepare 716ms)
 
 
