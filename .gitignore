@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+
+# 需求原文 / 台账 / 复核等非交付物，禁止进公开仓库
+REQUIREMENT.md
+REQUIREMENT.json
+session-id.txt
+assets.json
+REVIEW*.md
+BLOCKER.md
+CRITERIA.md
+ledgercheck/
+clean/
+publish/
+evidence/

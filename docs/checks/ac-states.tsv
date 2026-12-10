@@ -1,0 +1,3 @@
+ac	item	expected	actual	evidence
+AC4	移动端 · mini_program_link 非空	app-link + 按钮可见	app-link	docs/screenshots/mobile-app-link.png
+AC4	移动端 · mini_program_link 为空	qr-fallback + 小程序码可见	qr-fallback	docs/screenshots/mobile-qr-fallback.png
