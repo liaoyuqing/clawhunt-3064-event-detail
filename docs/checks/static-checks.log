@@ -4,6 +4,6 @@ PASS	no-fallback	{"/events/[id]":{"experimentalBypassFor":[{"type":"header","key
 PASS	ended-html-no-entry	evt-103.html 渲染节点无二维码/按钮/小程序链接(已剔除 script 载荷)
 PASS	ended-html-closed	含结束文案
 PASS	open-html-fields	evt-101.html 封面/类型/产业/名额/扫码说明齐全
-INFO	screenshots	5 张 ended-desktop.png:162008 member-only-desktop.png:160028 mobile-app-link.png:258882 mobile-qr-fallback.png:243069 public-desktop.png:167591
+INFO	screenshots	5 张 ended-desktop.png:162199 member-only-desktop.png:160012 mobile-app-link.png:258882 mobile-qr-fallback.png:243069 public-desktop.png:167588
 INFO	ac-states	7 行
 
