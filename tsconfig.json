@@ -15,6 +15,8 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
+    // 增量缓存写进 .next，避免根目录出现构建机相关产物。
+    "tsBuildInfoFile": ".next/cache/tsconfig.tsbuildinfo",
     "jsx": "preserve",
     "incremental": true,
     "plugins": [

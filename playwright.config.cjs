@@ -14,8 +14,8 @@ module.exports = defineConfig({
   reporter: [['list'], ['json', { outputFile: 'docs/checks/playwright-report.json' }]],
   use: {
     baseURL,
-    // Playwright 1.55 默认用 headless_shell 无头版；本机只装了完整 Chromium，故用有头模式（不弹窗由 CI 参数控制）。
-    headless: false,
+    // 默认有头：交付机只装了完整 Chromium（缺 headless_shell）。装了 headless_shell 的环境可用 PW_HEADLESS=1 切回无头。
+    headless: process.env.PW_HEADLESS === '1',
     trace: 'off',
     acceptDownloads: true,
     locale: 'zh-CN',

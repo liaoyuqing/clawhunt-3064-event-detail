@@ -1,0 +1,61 @@
+﻿
+> clawhunt-3064-event-detail@1.0.0 test
+> vitest run
+
+node.exe : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cj
+s-node-api-deprecated for more details.[39m
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.8 E:/AI接单/Clawhunt-5/delivery/work/3064/publish
+
+ ✓ tests/unit/ics.test.ts > buildIcs 基础结构 > 含 VCALENDAR / VEVENT 包裹与必需字段
+ ✓ tests/unit/ics.test.ts > buildIcs 基础结构 > UID 由活动 id 派生且稳定、不重复
+ ✓ tests/unit/ics.test.ts > buildIcs 基础结构 > DTSTART 带时区参数且为本地时间（无 Z 后缀）
+ ✓ tests/unit/ics.test.ts > buildIcs 基础结构 > 同一时刻在不同时区生成的时间串各自正确
+ ✓ tests/unit/ics.test.ts > buildIcs 基础结构 > DTSTAMP 为 UTC 且带 Z
+ ✓ tests/unit/ics.test.ts > buildIcs 基础结构 > SUMMARY 与 LOCATION 取标题与空间名称
+ ✓ tests/unit/ics.test.ts > buildIcs 基础结构 > 行尾全部为 CRLF, 无裸 LF
+ ✓ tests/unit/ics.test.ts > buildIcs 不含任何报名信息 > 只输出白名单属性，多余字段一律丢弃
+ ✓ tests/unit/ics.test.ts > buildIcs 不含任何报名信息 > toCalendarInput 只投影六个字段
+ ✓ tests/unit/ics.test.ts > buildIcs 边界 > 缺字段抛 MISSING_FIELD
+ ✓ tests/unit/ics.test.ts > buildIcs 边界 > 结束不晚于开始抛 END_BEFORE_START
+ ✓ tests/unit/ics.test.ts > buildIcs 边界 > 非法时间串抛 INVALID_INSTANT
+ ✓ tests/unit/ics.test.ts > buildIcs 边界 > 文本转义：逗号/分号/反斜杠/换行
+ ✓ tests/unit/ics.test.ts > buildIcs 边界 > 长标题按 75 八位组折行且不破坏多字节字符
+ ✓ tests/unit/ics.test.ts > createCalendarFile > 文件名去掉非法字符并以 .ics 结尾
+ ✓ tests/unit/ics.test.ts > createCalendarFile > 标题为空时回退到 id
+ ✓ tests/unit/rules.test.ts > mock 数据 > 五个活动，id 唯一且都能取到
+ ✓ tests/unit/rules.test.ts > mock 数据 > 演示时间固定在 2026-12-10
+ ✓ tests/unit/rules.test.ts > mock 数据 > 只含虚构数据：无客户名与真实企业信息
+ ✓ tests/unit/rules.test.ts > 生命周期与名额 > 未结束 / 进行中 / 已结束
+ ✓ tests/unit/rules.test.ts > 生命周期与名额 > 名额文案四种状态
+ ✓ tests/unit/rules.test.ts > 生命周期与名额 > 时间按时区格式化，结果与构建机时区无关
+ ✓ tests/unit/rules.test.ts > 报名入口规则矩阵 > 已结束优先于其它一切条件
+ ✓ tests/unit/rules.test.ts > 报名入口规则矩阵 > 名额已满不显示报名入口但保留会员引导
+ ✓ tests/unit/rules.test.ts > 报名入口规则矩阵 > 移动端有链接 → 按钮；无链接 → 小程序码
+ ✓ tests/unit/rules.test.ts > 报名入口规则矩阵 > 桌面端始终显示小程序码与扫码说明
+ ✓ tests/unit/event-detail.test.tsx > 公开活动 · 桌面端 > 展示封面/标题/时间/空间/类型标签/摘要/产业标签/名额
+ ✓ tests/unit/event-detail.test.tsx > 公开活动 · 桌面端 > 桌面端显示小程序码与「微信扫码报名」
+ ✓ tests/unit/event-detail.test.tsx > 公开活动 · 桌面端 > 公开活动不出现入会引导
+ ✓ tests/unit/event-detail.test.tsx > AC2 · 会员专享活动含 /join 链接 > 会员专享显示引导文案并链到 /join
+ ✓ tests/unit/event-detail.test.tsx > AC2 · 会员专享活动含 /join 链接 > 会员专享在移动端同样保留 /join 链接
+ ✓ tests/unit/event-detail.test.tsx > AC3 · 已结束活动隐藏全部报名入口 > 已结束的会员专享活动：无二维码、无按钮、无引导、无 /join
+ ✓ tests/unit/event-detail.test.tsx > AC3 · 已结束活动隐藏全部报名入口 > 已结束的公开活动：同样无任何报名入口
+ ✓ tests/unit/event-detail.test.tsx > AC3 · 已结束活动隐藏全部报名入口 > 已结束活动在移动端也不出现按钮与二维码
+ ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > 链接非空：移动端显示跳转按钮，按钮 href 即链接，不显示二维码
+ ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > 链接为空：移动端不显示按钮，退化为小程序码
+ ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > 链接为纯空白也按空处理
+ ✓ tests/unit/event-detail.test.tsx > AC4 · mini_program_link 为空时移动端退化为小程序码 > resolveEnrollment 的四种分支矩阵
+ ✓ tests/unit/event-detail.test.tsx > 添加到日历 > 点击后生成 .ics 下载，内容不含报名信息
+
+ Test Files  3 passed (3)
+      Tests  39 passed (39)
+   Start at  13:46:44
+   Duration  8.92s (transform 315ms, setup 0ms, collect 587ms, tests 539ms, environment 3.87s, prepare 714ms)
+
+
