@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const OUT = path.resolve(__dirname, '../../docs/screenshots');
@@ -20,7 +20,10 @@ async function waitHydrated(page: Page) {
 test.afterAll(async () => {
   if (rows.length === 0) return;
   await mkdir(path.dirname(TSV), { recursive: true });
-  await writeFile(TSV, ['ac\titem\texpected\tactual\tevidence', ...rows].join('\n') + '\n', 'utf8');
+  // 与桌面端用例共用同一个 tsv：已存在则追加（两个 project 顺序执行，workers=1）。
+  const existing = await readFile(TSV, 'utf8').catch(() => '');
+  const head = existing ? '' : 'ac\titem\texpected\tactual\tevidence\n';
+  await writeFile(TSV, existing + head + rows.join('\n') + '\n', 'utf8');
 });
 
 test.describe('移动端', () => {

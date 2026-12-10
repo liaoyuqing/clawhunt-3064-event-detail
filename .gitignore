@@ -3,7 +3,6 @@ node_modules/
 out/
 coverage/
 test-results/
-*.log
 *.tsbuildinfo
 .env*
 !.env.example
@@ -20,3 +19,7 @@ ledgercheck/
 clean/
 publish/
 evidence/
+# 本地运行生成物
+tsconfig.tsbuildinfo
+docs/checks/*.log
+playwright-report/TIMESTAMP.txt

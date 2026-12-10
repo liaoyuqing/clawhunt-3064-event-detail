@@ -112,12 +112,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1408,
+                      "duration": 797,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T05:32:26.798Z",
+                      "startTime": "2026-12-10T05:37:08.836Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -146,12 +146,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1303,
+                      "duration": 723,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T05:32:28.869Z",
+                      "startTime": "2026-12-10T05:37:10.052Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -180,12 +180,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1163,
+                      "duration": 721,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T05:32:30.199Z",
+                      "startTime": "2026-12-10T05:37:10.783Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -214,12 +214,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1197,
+                      "duration": 810,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T05:32:31.385Z",
+                      "startTime": "2026-12-10T05:37:11.516Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -248,12 +248,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 784,
+                      "duration": 570,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T05:32:32.604Z",
+                      "startTime": "2026-12-10T05:37:12.345Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -280,7 +280,7 @@
         {
           "title": "移动端",
           "file": "mobile.spec.ts",
-          "line": 26,
+          "line": 29,
           "column": 6,
           "specs": [
             {
@@ -299,12 +299,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1362,
+                      "duration": 816,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T05:32:35.271Z",
+                      "startTime": "2026-12-10T05:37:14.454Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -314,7 +314,7 @@
               ],
               "id": "e79c838550b25e92508e-0279c3d5e8ce4b3ff497",
               "file": "mobile.spec.ts",
-              "line": 27,
+              "line": 30,
               "column": 7
             },
             {
@@ -333,12 +333,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1078,
+                      "duration": 764,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T05:32:37.060Z",
+                      "startTime": "2026-12-10T05:37:15.627Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -348,7 +348,7 @@
               ],
               "id": "e79c838550b25e92508e-d8808f2f9fc728803de6",
               "file": "mobile.spec.ts",
-              "line": 39,
+              "line": 42,
               "column": 7
             }
           ]
@@ -358,8 +358,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-10T05:32:23.961Z",
-    "duration": 16309.820000000002,
+    "startTime": "2026-12-10T05:37:06.807Z",
+    "duration": 11555.929,
     "expected": 7,
     "skipped": 0,
     "unexpected": 0,

@@ -1,3 +1,8 @@
 ac	item	expected	actual	evidence
+AC1	公开活动桌面端报名入口	qr-fallback(小程序码+扫码说明)	qr-fallback	docs/screenshots/public-desktop.png
+ICS	下载文件 长三角先进制造产业路演 · 2026 冬季场.ics	DTSTART/DTEND/SUMMARY/LOCATION + CRLF + 无报名字段	414 字符 / 15 行	docs/checks/sample-evt-101.ics
+AC2	会员专享 /join 链接	/join	/join	docs/screenshots/member-only-desktop.png
+AC3	已结束页 DOM 二维码/按钮命中数	0	0	docs/screenshots/ended-desktop.png
+SITE	未预渲染 id 的响应状态	404	404	playwright assertion
 AC4	移动端 · mini_program_link 非空	app-link + 按钮可见	app-link	docs/screenshots/mobile-app-link.png
 AC4	移动端 · mini_program_link 为空	qr-fallback + 小程序码可见	qr-fallback	docs/screenshots/mobile-qr-fallback.png
