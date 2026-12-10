@@ -3,9 +3,12 @@ node_modules/
 out/
 coverage/
 test-results/
+
+# 本地构建与运行产物
 *.tsbuildinfo
-.env*
-!.env.example
+*.log
+playwright-report/
+docs/checks/*.log
 
 # 需求原文 / 台账 / 复核等非交付物，禁止进公开仓库
 REQUIREMENT.md
@@ -15,11 +18,8 @@ assets.json
 REVIEW*.md
 BLOCKER.md
 CRITERIA.md
+TIMESTAMP.txt
 ledgercheck/
 clean/
 publish/
 evidence/
-# 本地运行生成物
-tsconfig.tsbuildinfo
-docs/checks/*.log
-playwright-report/TIMESTAMP.txt
